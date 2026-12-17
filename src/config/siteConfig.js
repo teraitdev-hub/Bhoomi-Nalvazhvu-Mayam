@@ -2,10 +2,17 @@
  * Central site configuration.
  * Keep ALL contact placeholders, logo path, photos, and form routing here.
  */
+export function assetUrl(path) {
+  if (!path || /^(https?:|data:|blob:)/.test(path)) return path;
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${path.replace(/^\/+/, '')}`;
+}
+
 export const siteConfig = {
   // Client's official globe-and-people emblem (transparent dark & light variants)
-  logoUrl: '/assets/bhoomi-emblem-dark.png',
-  logoLightUrl: '/assets/bhoomi-emblem-light.png',
+  logoUrl: assetUrl('/assets/bhoomi-emblem-dark.png'),
+  logoLightUrl: assetUrl('/assets/bhoomi-emblem-light.png'),
 
   // Test Contact Details (swap before final handover)
   contact: {
@@ -46,93 +53,93 @@ export const siteConfig = {
   // Real Documentary & Bhoomi Network Photography Assets (zero duplicates across pages)
   photos: {
     // Home Hero & Olive Triad
-    heroFarm: '/images/hero-chengam-farm.jpg',
-    bhoomiCampusCover: '/images/bhoomi/bhoomi-campus-cover.jpg',
-    livingSoil: '/images/living-soil.jpg',
-    rawFood: '/images/raw-food-harvest.jpg',
-    livestockCare: '/images/livestock-care.jpg',
+    heroFarm: assetUrl('/images/hero-chengam-farm.jpg'),
+    bhoomiCampusCover: assetUrl('/images/bhoomi/bhoomi-campus-cover.jpg'),
+    livingSoil: assetUrl('/images/living-soil.jpg'),
+    rawFood: assetUrl('/images/raw-food-harvest.jpg'),
+    livestockCare: assetUrl('/images/livestock-care.jpg'),
 
     // Home Bento Mosaic
-    seedGerminating: '/images/bhoomi/seed-germinating.jpg',
-    ecoFarmTerrace: '/images/bhoomi/sharavathi-2.jpg',
-    womenFarmersField: '/images/bhoomi/tvm-women-working.jpg',
-    tvmPongalCow: '/images/bhoomi/tvm-pongal-cow.jpg',
+    seedGerminating: assetUrl('/images/bhoomi/seed-germinating.jpg'),
+    ecoFarmTerrace: assetUrl('/images/bhoomi/sharavathi-2.jpg'),
+    womenFarmersField: assetUrl('/images/bhoomi/tvm-women-working.jpg'),
+    tvmPongalCow: assetUrl('/images/bhoomi/tvm-pongal-cow.jpg'),
 
     // Home Bottom Portal Cards (also synced in translations/*/portals)
-    tvmChengamWinnow: '/images/bhoomi/tvm-cover.jpg',
-    kitchenGarden: '/images/kitchen-garden.jpg',
-    siddhaHerbs: '/images/siddha-evm-herbs.jpg',
-    bhoomiCommunityCircle: '/images/bhoomi/bhoomi-space-1.jpg',
+    tvmChengamWinnow: assetUrl('/images/bhoomi/tvm-cover.jpg'),
+    kitchenGarden: assetUrl('/images/kitchen-garden.jpg'),
+    siddhaHerbs: assetUrl('/images/siddha-evm-herbs.jpg'),
+    bhoomiCommunityCircle: assetUrl('/images/bhoomi/bhoomi-space-1.jpg'),
 
     // About Us Collage
-    tvmTransplanting: '/images/bhoomi/tvm-transplanting.jpg',
-    gumlapuramCottage: '/images/bhoomi/gumlapuram-farm-1.jpg',
+    tvmTransplanting: assetUrl('/images/bhoomi/tvm-transplanting.jpg'),
+    gumlapuramCottage: assetUrl('/images/bhoomi/gumlapuram-farm-1.jpg'),
 
     // The Challenge & AMR Lifecycle Diagram
-    tvmFoodStall: '/images/bhoomi/tvm-food-fest-2.jpg',
-    gumlapuramPloughCattle: '/images/bhoomi/gumlapuram-farm-2.jpg',
-    bhoomiSantheMarket: '/images/bhoomi/bhoomi-santhe.jpg',
-    villageWorkshop: '/images/village-workshop.jpg',
-    ruralPondWater: '/images/bhoomi/eco-retreat-1.jpg',
-    tvmMilletHarvest: '/images/bhoomi/tvm-harvesting.jpg',
-    waterChannel: '/images/water-channel-crops.jpg',
-    mohfwAmr: '/images/mohfw-amr-impact.jpg',
+    tvmFoodStall: assetUrl('/images/bhoomi/tvm-food-fest-2.jpg'),
+    gumlapuramPloughCattle: assetUrl('/images/bhoomi/gumlapuram-farm-2.jpg'),
+    bhoomiSantheMarket: assetUrl('/images/bhoomi/bhoomi-santhe.jpg'),
+    villageWorkshop: assetUrl('/images/village-workshop.jpg'),
+    ruralPondWater: assetUrl('/images/bhoomi/eco-retreat-1.jpg'),
+    tvmMilletHarvest: assetUrl('/images/bhoomi/tvm-harvesting.jpg'),
+    waterChannel: assetUrl('/images/water-channel-crops.jpg'),
+    mohfwAmr: assetUrl('/images/mohfw-amr-impact.jpg'),
 
     // Our Fieldwork (Cycle Toggle & 5 Active Outreach Rows)
-    tractorHarvest: '/images/bhoomi/tvm-mulch.jpg',
-    stoneMortarHerbs: '/images/bhoomi/tvm-organic-workshop.jpg',
-    tvmFestivalOutreach: '/images/bhoomi/tvm-food-fest-4.jpg',
-    bhoomiHallWorkshop: '/images/bhoomi/bhoomi-campus-2.jpg',
-    tvmAgriTraining: '/images/bhoomi/tvm-agri-students.jpg',
-    turmericHerbalRows: '/images/bhoomi/turmeric-crop.jpg',
-    communityGrainSort: '/images/bhoomi/food-farming-central.jpg',
+    tractorHarvest: assetUrl('/images/bhoomi/tvm-mulch.jpg'),
+    stoneMortarHerbs: assetUrl('/images/bhoomi/tvm-organic-workshop.jpg'),
+    tvmFestivalOutreach: assetUrl('/images/bhoomi/tvm-food-fest-4.jpg'),
+    bhoomiHallWorkshop: assetUrl('/images/bhoomi/bhoomi-campus-2.jpg'),
+    tvmAgriTraining: assetUrl('/images/bhoomi/tvm-agri-students.jpg'),
+    turmericHerbalRows: assetUrl('/images/bhoomi/turmeric-crop.jpg'),
+    communityGrainSort: assetUrl('/images/bhoomi/food-farming-central.jpg'),
   },
 
   // Real Field Activity Gallery (Kurumapatti Ethno-Veterinary Camp)
   campPhotos: [
-    '/images/activities/kurumapatti-camp-gathering.jpg',
-    '/images/activities/kurumapatti-bhoomi-poster.jpg',
-    '/images/activities/kurumapatti-remedy-table.jpg',
-    '/images/activities/kurumapatti-firstaid-chart.jpg',
-    '/images/activities/kurumapatti-cattle-ailments-chart.jpg',
-    '/images/activities/kurumapatti-display-boards.jpg',
-    '/images/activities/kurumapatti-herbal-urundai.jpg',
-    '/images/activities/kurumapatti-mathan-oil-desk.jpg',
-    '/images/activities/kurumapatti-farmers-engagement.jpg',
+    assetUrl('/images/activities/kurumapatti-camp-gathering.jpg'),
+    assetUrl('/images/activities/kurumapatti-bhoomi-poster.jpg'),
+    assetUrl('/images/activities/kurumapatti-remedy-table.jpg'),
+    assetUrl('/images/activities/kurumapatti-firstaid-chart.jpg'),
+    assetUrl('/images/activities/kurumapatti-cattle-ailments-chart.jpg'),
+    assetUrl('/images/activities/kurumapatti-display-boards.jpg'),
+    assetUrl('/images/activities/kurumapatti-herbal-urundai.jpg'),
+    assetUrl('/images/activities/kurumapatti-mathan-oil-desk.jpg'),
+    assetUrl('/images/activities/kurumapatti-farmers-engagement.jpg'),
   ],
   kurumapattiMapUrl: 'https://www.google.com/maps/search/?api=1&query=Kurumapatti+Chengam+Tiruvannamalai+Tamil+Nadu',
 
   // Transparent Concept-Matched Botanical & Soil PNG Elements
   elements: {
-    soilSprout: '/assets/elements/soil-roots-sprout.png',
-    wellbeingIsland: '/assets/elements/wellbeing-living-island.png',
-    siddhaCutout: '/assets/elements/siddha-herbs-cutout.png',
-    botanicalLeaves: '/assets/elements/botanical-leaves.png',
-    livingSoilHorizon: '/assets/elements/living-soil-horizon.png',
-    wheatEdge: '/assets/elements/wheat-edge-cluster.png',
-    callIcon: '/assets/elements/call-farmer-icon.png',
+    soilSprout: assetUrl('/assets/elements/soil-roots-sprout.png'),
+    wellbeingIsland: assetUrl('/assets/elements/wellbeing-living-island.png'),
+    siddhaCutout: assetUrl('/assets/elements/siddha-herbs-cutout.png'),
+    botanicalLeaves: assetUrl('/assets/elements/botanical-leaves.png'),
+    livingSoilHorizon: assetUrl('/assets/elements/living-soil-horizon.png'),
+    wheatEdge: assetUrl('/assets/elements/wheat-edge-cluster.png'),
+    callIcon: assetUrl('/assets/elements/call-farmer-icon.png'),
   },
 
   // Official Bhoomi Network Sister Organisations (from bhoominetwork.org)
   networkPartners: [
     {
       name: 'Bhoomi College',
-      logo: '/assets/network/logo-bhoomi-college.png',
+      logo: assetUrl('/assets/network/logo-bhoomi-college.png'),
       url: 'https://bhoomicollege.org/',
     },
     {
       name: 'Prakriya Green Wisdom School',
-      logo: '/assets/network/logo-prakriya-school.png',
+      logo: assetUrl('/assets/network/logo-prakriya-school.png'),
       url: 'https://prakriyaschool.edu.in/',
     },
     {
       name: 'Eternal Bhoomi',
-      logo: '/assets/network/logo-bhoomi-magazine.png',
+      logo: assetUrl('/assets/network/logo-bhoomi-magazine.png'),
       url: 'http://bhoomimagazine.org/',
     },
     {
       name: 'Share Eco Wisdom',
-      logo: '/assets/network/share-eco-wisdom-weblogo.png',
+      logo: assetUrl('/assets/network/share-eco-wisdom-weblogo.png'),
       url: 'https://share-ecowisdom.in/',
     },
   ],

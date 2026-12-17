@@ -38,7 +38,7 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <LanguageProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Navbar />
         <AnimatedRoutes />
         <Footer />

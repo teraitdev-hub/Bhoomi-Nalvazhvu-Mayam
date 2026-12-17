@@ -2365,7 +2365,7 @@ body {
 }
 
 .theme-about .page-hero::before {
-  background-image: url('/assets/banners/hero-about-art.jpg');
+  background-image: var(--hero-about-art, url('/assets/banners/hero-about-art.jpg'));
 }
 
 .theme-crisis .page-hero {
@@ -2373,7 +2373,7 @@ body {
 }
 
 .theme-crisis .page-hero::before {
-  background-image: url('/assets/banners/hero-crisis-art.jpg');
+  background-image: var(--hero-crisis-art, url('/assets/banners/hero-crisis-art.jpg'));
 }
 
 .theme-evm .page-hero {
@@ -2381,11 +2381,11 @@ body {
 }
 
 .theme-evm .page-hero::before {
-  background-image: url('/assets/banners/hero-evm-art.jpg');
+  background-image: var(--hero-evm-art, url('/assets/banners/hero-evm-art.jpg'));
 }
 
 .theme-activities .page-hero::before {
-  background-image: url('/assets/banners/hero-activities-art.jpg');
+  background-image: var(--hero-activities-art, url('/assets/banners/hero-activities-art.jpg'));
 }
 
 .theme-contact .page-hero {
@@ -2393,7 +2393,7 @@ body {
 }
 
 .theme-contact .page-hero::before {
-  background-image: url('/assets/banners/hero-contact-art.svg');
+  background-image: var(--hero-contact-art, url('/assets/banners/hero-contact-art.svg'));
 }
 
 /* Organic Torn-Earth Transition Edge */

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MdAgriculture, MdArrowForward, MdEco, MdFavorite, MdSpa } from 'react-icons/md';
 import { useLanguage } from '../i18n/LanguageContext';
-import { siteConfig } from '../config/siteConfig';
+import { assetUrl, siteConfig } from '../config/siteConfig';
 import { Reveal } from '../components/Reveal';
 import { AnimatedStat } from '../components/AnimatedStat';
 import { LeaderLineAnatomy } from '../components/LeaderLineAnatomy';
@@ -446,7 +446,7 @@ export function HomePage() {
             <div className="portals-grid">
               {t.home.portals.map((card) => (
                 <Link key={card.to} to={card.to} className="portal-card">
-                  <img src={card.image} alt={card.title} />
+                  <img src={assetUrl(card.image)} alt={card.title} />
                   <div className="portal-card-body">
                     <h3 style={{ fontSize: '1.18rem', margin: 0 }}>{card.title}</h3>
                     <p style={{ fontSize: '0.86rem', margin: 0, color: 'rgba(255,255,255,0.84)' }}>{card.desc}</p>
