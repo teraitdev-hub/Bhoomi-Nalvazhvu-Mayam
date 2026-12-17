@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Environment & credentials (NEVER commit real secrets)
+.env
+.env.local
+.env.production
+
+# Local dev form submissions log
+server/data/inquiries.json
+
+# Firebase & OS files
+.firebase/
+firebase-debug.log
+.DS_Store
+Thumbs.db
