@@ -1266,11 +1266,11 @@ a {
 @media (max-width: 640px) {
   .page-hero::before {
     top: 3.5rem;
-    opacity: 0.24;
-    background-position: 82% bottom;
-    background-size: cover;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.48) 36%, #000000 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.48) 36%, #000000 100%);
+    opacity: 0.36;
+    background-position: right bottom;
+    background-size: auto 138px;
+    -webkit-mask-image: radial-gradient(ellipse 92% 96% at 88% 88%, #000000 18%, rgba(0, 0, 0, 0.45) 56%, transparent 92%);
+    mask-image: radial-gradient(ellipse 92% 96% at 88% 88%, #000000 18%, rgba(0, 0, 0, 0.45) 56%, transparent 92%);
   }
 }
 
@@ -3282,7 +3282,7 @@ body {
   }
 
   .page-hero {
-    padding-block: 5.15rem 1.55rem;
+    padding-block: 5.15rem 2.15rem;
   }
 
   .page-hero h1 {
