@@ -7,9 +7,9 @@ import { siteConfig } from '../config/siteConfig';
  * - variant="dark"  (for light header pill)
  * - variant="light" (for dark living-soil footer)
  */
-export function BhoomiLogo({ height = 40, variant = 'dark' }) {
+export function BhoomiLogo({ height = 40, variant = 'dark', wordmarkColor }) {
   const src = variant === 'light' ? siteConfig.logoLightUrl : siteConfig.logoUrl;
-  const textColor = variant === 'light' ? '#F6F7F4' : '#171D18';
+  const textColor = wordmarkColor || (variant === 'light' ? '#F6F7F4' : '#171D18');
 
   return (
     <span className="bhoomi-brand-lockup">
