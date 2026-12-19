@@ -555,7 +555,7 @@ a {
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    padding: 0.48rem 0.1rem 0.55rem;
+    padding: 0.72rem 0.1rem 0.72rem;
   }
 
   .mobile-strip-nav::-webkit-scrollbar {
@@ -571,7 +571,7 @@ a {
     text-transform: uppercase;
     text-decoration: none;
     color: rgba(246, 247, 244, 0.9);
-    padding: 0.18rem 0.05rem 0.32rem;
+    padding: 0.22rem 0.05rem 0.34rem;
     border-bottom: 2px solid transparent;
     white-space: nowrap;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
@@ -586,7 +586,7 @@ a {
 
   .hero-fullbleed,
   .page-hero {
-    padding-top: 6.85rem;
+    padding-top: 7.95rem;
   }
 }
 
@@ -1359,7 +1359,7 @@ a {
 
 @media (max-width: 640px) {
   .page-hero::before {
-    top: 3.5rem;
+    top: 5.5rem;
     opacity: 0.36;
     background-position: right bottom;
     background-size: auto 138px;
@@ -3292,7 +3292,7 @@ body {
 
   .mobile-strip-nav {
     gap: 0.95rem;
-    padding: 0.42rem 0.05rem 0.5rem;
+    padding: 0.68rem 0.05rem 0.68rem;
   }
 
   .mobile-strip-link {
@@ -3300,7 +3300,7 @@ body {
   }
 
   .hero-fullbleed {
-    padding-top: 6.65rem;
+    padding-top: 7.75rem;
     min-height: auto;
   }
 
@@ -3371,7 +3371,7 @@ body {
   }
 
   .page-hero {
-    padding-block: 6.65rem 2.15rem;
+    padding-block: 7.75rem 2.25rem;
   }
 
   .page-hero h1 {
