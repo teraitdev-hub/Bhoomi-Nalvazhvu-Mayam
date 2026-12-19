@@ -50,7 +50,7 @@ export function HomePage() {
         <div className="container hero-content-wrap">
           <div className="hero-split-bottom">
             <div>
-              <span className="act-eyebrow" style={{ color: 'var(--color-lime-cream)' }}>
+              <span className="act-eyebrow hero-mobile-hide-kicker" style={{ color: 'var(--color-lime-cream)' }}>
                 <span className="act-eyebrow-dot" />
                 {t.home.kicker}
               </span>

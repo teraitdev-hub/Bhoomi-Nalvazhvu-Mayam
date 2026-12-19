@@ -56,7 +56,7 @@ export function Navbar() {
             <BhoomiLogo height={34} />
           </span>
           <span className="nav-brand-mobile">
-            <BhoomiLogo height={30} wordmarkColor="#5C2E14" />
+            <BhoomiLogo height={40} wordmarkColor="#5C2E14" />
           </span>
         </NavLink>
 

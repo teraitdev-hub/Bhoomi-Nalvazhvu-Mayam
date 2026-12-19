@@ -507,7 +507,30 @@ a {
   }
 
   .nav-brand-mobile {
-    display: inline-flex;
+    display: flex;
+    width: 100%;
+    align-items: center;
+  }
+
+  .site-header .brand-link {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+  }
+
+  .nav-brand-mobile .bhoomi-brand-lockup {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .nav-brand-mobile .bhoomi-brand-wordmark {
+    flex: 1 1 auto;
+    text-align: center;
+    white-space: nowrap;
+    font-size: clamp(0.84rem, 3.8vw, 1.08rem);
+    line-height: 1.15;
   }
 
   .site-header {
@@ -527,8 +550,8 @@ a {
     border-bottom: 1px solid rgba(28, 47, 35, 0.1);
     border-radius: 0;
     box-shadow: 0 3px 12px rgba(12, 24, 17, 0.08);
-    padding: 0.48rem clamp(0.85rem, 2.5vw, 1.5rem);
-    gap: 0.5rem;
+    padding: 0.45rem clamp(0.75rem, 2.5vw, 1.5rem);
+    gap: 0.45rem;
   }
 
   .site-header .lang-btn {
@@ -3288,8 +3311,12 @@ body {
    MOBILE-ONLY RESPONSIVE POLISH (<= 640px & <= 420px; Desktop >= 641px Untouched)
    ========================================================================== */
 @media (max-width: 640px) {
-  .bhoomi-brand-wordmark {
-    font-size: clamp(0.8rem, 3.6vw, 0.95rem);
+  .hero-mobile-hide-kicker {
+    display: none;
+  }
+
+  .nav-brand-mobile .bhoomi-brand-wordmark {
+    font-size: clamp(0.8rem, 3.85vw, 0.98rem);
     line-height: 1.15;
   }
 
@@ -3309,7 +3336,7 @@ body {
   }
 
   .hero-fullbleed {
-    padding-top: 7.75rem;
+    padding-top: 7.45rem;
     min-height: auto;
   }
 
@@ -3460,12 +3487,12 @@ body {
 }
 
 @media (max-width: 420px) {
-  .bhoomi-brand-lockup img {
-    height: 28px !important;
+  .nav-brand-mobile img {
+    height: 36px !important;
   }
 
-  .bhoomi-brand-wordmark {
-    font-size: clamp(0.74rem, 3.6vw, 0.82rem);
+  .nav-brand-mobile .bhoomi-brand-wordmark {
+    font-size: clamp(0.76rem, 3.75vw, 0.9rem);
   }
 
   .triad-label-btn {
