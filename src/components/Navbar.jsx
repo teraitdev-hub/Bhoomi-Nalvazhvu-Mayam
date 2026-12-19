@@ -1,14 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { MdArrowForward, MdClose, MdKeyboardArrowDown, MdLanguage, MdMenu } from 'react-icons/md';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { MdArrowForward, MdKeyboardArrowDown, MdLanguage } from 'react-icons/md';
 import { useLanguage } from '../i18n/LanguageContext';
 import { BhoomiLogo } from './BhoomiLogo';
 
 export function Navbar() {
   const { lang, setLang, t, languages } = useLanguage();
   const [langOpen, setLangOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
+  const mobileStripRef = useRef(null);
+  const { pathname } = useLocation();
 
   const activeLang = languages.find((item) => item.code === lang) || languages[0];
 
@@ -22,6 +24,20 @@ export function Navbar() {
     return () => document.removeEventListener('mousedown', handleOutside);
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const activeEl = mobileStripRef.current?.querySelector('.is-active');
+    if (activeEl) {
+      activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, [pathname]);
+
   const navItems = [
     { to: '/', label: t.nav.home, end: true },
     { to: '/about', label: t.nav.about },
@@ -30,11 +46,18 @@ export function Navbar() {
     { to: '/activities', label: t.nav.activities },
   ];
 
+  const allMobileItems = [...navItems, { to: '/contact', label: t.nav.contact }];
+
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="nav-pill-bar">
-        <NavLink to="/" className="brand-link" onClick={() => setMobileOpen(false)}>
-          <BhoomiLogo height={34} />
+        <NavLink to="/" className="brand-link">
+          <span className="nav-brand-desktop">
+            <BhoomiLogo height={34} />
+          </span>
+          <span className="nav-brand-mobile">
+            <BhoomiLogo height={28} variant="light" />
+          </span>
         </NavLink>
 
         <nav className="desktop-nav" aria-label="Primary Navigation">
@@ -93,43 +116,21 @@ export function Navbar() {
               <MdArrowForward size={14} aria-hidden="true" />
             </span>
           </Link>
-
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-label="Toggle navigation menu"
-          >
-            {mobileOpen ? <MdClose size={19} /> : <MdMenu size={19} />}
-          </button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="mobile-drawer">
-          <nav className="mobile-nav-list" aria-label="Mobile Navigation">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) => `mobile-nav-link ${isActive ? 'is-active' : ''}`}
-                onClick={() => setMobileOpen(false)}
-              >
-                {item.label}
-              </NavLink>
-            ))}
-            <NavLink
-              to="/contact"
-              className={({ isActive }) => `mobile-nav-link ${isActive ? 'is-active' : ''}`}
-              onClick={() => setMobileOpen(false)}
-            >
-              {t.nav.contact}
-            </NavLink>
-          </nav>
-        </div>
-      )}
+      <nav ref={mobileStripRef} className="mobile-strip-nav" aria-label="Mobile Navigation">
+        {allMobileItems.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.end}
+            className={({ isActive }) => `mobile-strip-link ${isActive ? 'is-active' : ''}`}
+          >
+            {item.label}
+          </NavLink>
+        ))}
+      </nav>
     </header>
   );
 }
