@@ -3348,6 +3348,11 @@ body {
     font-size: clamp(1.72rem, 7.6vw, 2.25rem);
   }
 
+  .hero-lead {
+    font-size: 0.84rem;
+    line-height: 1.48;
+  }
+
   .hero-glass-photo-card {
     height: 155px;
   }
